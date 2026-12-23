@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7eee9">
+  <meta name="description" content="Маленькое приглашение для моей любимой злючки">
+  <title>Соскучилась, злючка?</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Marck+Script&display=swap');
+
+    :root {
+      color-scheme: light;
+      --paper: #fbf7f3;
+      --ink: #403632;
+      --muted: #8c7c75;
+      --rose: #c9827d;
+      --rose-dark: #a96260;
+      --blush: #f0dfda;
+      --line: #eadbd4;
+      --serif: 'Marck Script', 'Brush Script MT', cursive;
+      --sans: 'Caveat', 'Comic Sans MS', cursive;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 10% 12%, rgba(239, 218, 210, .54), transparent 33rem),
+        radial-gradient(ellipse at 90% 90%, rgba(226, 211, 199, .35), transparent 30rem),
+        var(--paper);
+      font-family: var(--sans);
+    }
+
+    button { font: inherit; }
+    .page-shell { min-height: 100vh; display: grid; place-items: center; padding: 28px 18px; }
+    .invitation {
+      width: min(100%, 760px);
+      min-height: min(800px, calc(100vh - 56px));
+      position: relative;
+      overflow: hidden;
+      padding: clamp(30px, 7vw, 72px) clamp(20px, 7vw, 76px) 36px;
+      border: 1px solid rgba(201, 130, 125, .22);
+      border-radius: 6px;
+      background: rgba(255, 253, 250, .88);
+      box-shadow: 0 28px 90px rgba(100, 71, 61, .10), 0 3px 12px rgba(100, 71, 61, .06);
+      text-align: center;
+      isolation: isolate;
+    }
+    .invitation::before, .invitation::after {
+      position: absolute;
+      z-index: -1;
+      width: 240px;
+      height: 240px;
+      content: '';
+      border: 1px solid rgba(201, 130, 125, .12);
+      border-radius: 50%;
+    }
+    .invitation::before { top: -170px; left: -120px; box-shadow: 0 0 0 18px rgba(201, 130, 125, .025), 0 0 0 38px rgba(201, 130, 125, .02); }
+    .invitation::after { right: -170px; bottom: -180px; box-shadow: 0 0 0 18px rgba(201, 130, 125, .025), 0 0 0 38px rgba(201, 130, 125, .02); }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: var(--rose-dark);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before, .eyebrow::after { width: 28px; height: 1px; background: #d7aaa2; content: ''; }
+    h1, h2, p { margin-top: 0; }
+    h1, h2 { font-family: var(--serif); font-weight: 500; }
+    h1 { margin: 25px 0 12px; font-size: clamp(58px, 11vw, 92px); line-height: 1.02; letter-spacing: 0; }
+    h2 { margin: 23px 0 12px; font-size: clamp(45px, 8vw, 68px); line-height: 1.08; letter-spacing: 0; }
+    .subtitle { margin: 0 auto; max-width: 470px; color: var(--muted); font-size: 22px; line-height: 1.35; }
+    .ornament { margin: 22px 0; color: var(--rose); font-size: 19px; letter-spacing: .5em; }
+    .screen { display: none; animation: appear .65s cubic-bezier(.2,.7,.2,1) both; }
+    .screen.active { display: block; }
+    @keyframes appear { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+    .dog-button {
+      display: grid;
+      place-items: center;
+      width: min(270px, 74vw);
+      aspect-ratio: 1;
+      margin: 30px auto 13px;
+      padding: 12px;
+      border: 1px solid #e8c9c1;
+      border-radius: 50%;
+      color: var(--ink);
+      background: linear-gradient(145deg, #fff8f4, #f5e6e1);
+      box-shadow: 0 15px 40px rgba(142, 91, 83, .12), inset 0 0 0 9px rgba(255,255,255,.55);
+      cursor: pointer;
+      transition: transform .24s ease, box-shadow .24s ease;
+    }
+    .dog-button:hover { transform: translateY(-5px) rotate(-2deg); box-shadow: 0 20px 46px rgba(142, 91, 83, .18), inset 0 0 0 9px rgba(255,255,255,.55); }
+    .dog-button:focus-visible, .button:focus-visible { outline: 3px solid #ad6d68; outline-offset: 4px; }
+    .dog-button svg { width: 80%; height: 80%; overflow: visible; }
+    .dog-caption { margin: 0; color: var(--rose-dark); font-size: 20px; font-weight: 700; letter-spacing: .08em; }
+    .tiny-note { margin: 14px 0 0; color: #a79891; font-size: 18px; }
+
+    .photo-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 28px 0 26px; }
+    .photo-strip img {
+      display: block;
+      width: 100%;
+      height: clamp(150px, 27vw, 250px);
+      object-fit: cover;
+      border: 5px solid white;
+      box-shadow: 0 5px 16px rgba(75, 58, 52, .12);
+      filter: grayscale(1) contrast(.96);
+      transition: filter .35s ease, transform .35s ease;
+    }
+    .photo-strip img:nth-child(odd) { --photo-tilt: -1.3deg; --photo-offset: 8px; transform: translateY(var(--photo-offset)) rotate(var(--photo-tilt)); }
+    .photo-strip img:nth-child(even) { --photo-tilt: 1deg; --photo-offset: -5px; transform: translateY(var(--photo-offset)) rotate(var(--photo-tilt)); }
+    .photo-strip img:hover { filter: grayscale(.25); transform: translateY(-3px) rotate(0); }
+    .photo-strip img:nth-child(1) { object-position: 50% 30%; }
+    .photo-strip img:nth-child(2) { object-position: 50% 45%; }
+    .photo-strip img:nth-child(3) { object-position: 50% 35%; }
+    .photo-strip img:nth-child(4) { object-position: 50% 40%; }
+
+    .photo-booth {
+      position: relative;
+      max-width: 620px;
+      margin: 28px auto;
+      padding: 18px 18px 20px;
+      overflow: hidden;
+      border: 1px solid #e8d3c9;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #f3e7e0, #ead7ce);
+      box-shadow: inset 0 0 0 5px rgba(255,255,255,.28), 0 12px 28px rgba(92,64,55,.10);
+    }
+    .photo-booth::before, .photo-booth::after {
+      position: absolute;
+      z-index: 1;
+      right: 12px;
+      left: 12px;
+      height: 9px;
+      pointer-events: none;
+      content: '';
+      background: radial-gradient(ellipse at center, rgba(255,253,250,.9) 0 3px, transparent 3.5px) 0 0 / 28px 9px repeat-x;
+    }
+    .photo-booth::before { top: 5px; }
+    .photo-booth::after { bottom: 5px; }
+    .film-caption { margin: 1px 0 0; color: #947a70; font-size: 17px; font-weight: 600; letter-spacing: .04em; }
+    .photo-booth .photo-strip { margin: 15px 0 7px; }
+    .photo-booth .photo-strip img { opacity: 0; clip-path: inset(0 0 100% 0); }
+    .screen.active .photo-booth .photo-strip img { animation: photo-eject .82s cubic-bezier(.16,.76,.34,1) forwards; }
+    .screen.active .photo-booth .photo-strip img:nth-child(2) { animation-delay: .18s; }
+    .screen.active .photo-booth .photo-strip img:nth-child(3) { animation-delay: .36s; }
+    .screen.active .photo-booth .photo-strip img:nth-child(4) { animation-delay: .54s; }
+    @keyframes photo-eject {
+      from { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(55px) scale(.86) rotate(0); }
+      to { opacity: 1; clip-path: inset(0); transform: translateY(var(--photo-offset)) rotate(var(--photo-tilt)); }
+    }
+
+    .button-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .button {
+      min-width: 160px;
+      padding: 14px 24px;
+      border: 1px solid var(--rose);
+      border-radius: 999px;
+      color: white;
+      background: var(--rose);
+      box-shadow: 0 8px 18px rgba(169, 98, 96, .16);
+      cursor: pointer;
+      font-size: 19px;
+      font-weight: 600;
+      transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); background: var(--rose-dark); box-shadow: 0 11px 22px rgba(169, 98, 96, .22); }
+    .button.secondary { color: var(--rose-dark); background: #fffaf7; box-shadow: none; }
+    .button.secondary:hover { background: #f8ece7; }
+    .button.small { min-width: unset; padding: 11px 17px; font-size: 17px; }
+
+    .memory-gallery { grid-template-columns: repeat(3, 1fr); max-width: 580px; margin-inline: auto; }
+    .memory-gallery img { height: clamp(190px, 37vw, 310px); }
+    .audio-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      max-width: 390px;
+      margin: 26px auto 0;
+      padding: 14px 18px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fffaf7;
+      text-align: left;
+    }
+    .audio-icon { display: grid; place-items: center; width: 42px; height: 42px; flex: 0 0 auto; border-radius: 50%; color: var(--rose-dark); background: var(--blush); }
+    .audio-copy { flex: 1; min-width: 0; }
+    .audio-copy strong { display: block; font-size: 19px; font-weight: 600; }
+    .audio-copy span { display: block; margin-top: 3px; color: var(--muted); font-size: 16px; }
+    .audio-card .button { min-width: unset; white-space: nowrap; }
+    .audio-status { min-height: 1em; margin: 9px auto 0; color: var(--muted); font-size: 16px; }
+
+    .turntable { max-width: 570px; margin: 25px auto 12px; }
+    .turntable-deck {
+      display: grid;
+      grid-template-columns: minmax(210px, 1fr) minmax(180px, .9fr);
+      align-items: center;
+      gap: 20px;
+      position: relative;
+      padding: 22px;
+      border: 8px solid #bb9277;
+      border-radius: 25px;
+      background: linear-gradient(145deg, #ead2bc, #d5b399 62%, #cba78a);
+      box-shadow: inset 0 2px 6px rgba(255,255,255,.7), inset 0 -7px 12px rgba(105,69,49,.16), 0 14px 28px rgba(91,63,51,.18);
+    }
+    .platter-area {
+      display: grid;
+      place-items: center;
+      position: relative;
+      width: min(100%, 260px);
+      aspect-ratio: 1;
+      margin: auto;
+      border: 7px solid #9a765e;
+      border-radius: 50%;
+      background: radial-gradient(circle, #c0a08a 0 3%, #92725d 3.5% 4.5%, #b49178 5% 100%);
+      box-shadow: inset 0 0 0 3px rgba(255,255,255,.25), 0 3px 8px rgba(69,47,37,.22);
+    }
+    .vinyl-record {
+      display: block;
+      position: relative;
+      width: 88%;
+      aspect-ratio: 1;
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle, #242222 0 28%, #111 29% 42%, #272424 43% 65%, #101010 66% 100%);
+      box-shadow: 0 3px 10px rgba(0,0,0,.32), inset 0 0 0 2px rgba(255,255,255,.12);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .vinyl-record::before {
+      position: absolute;
+      inset: 3%;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 50%;
+      background: repeating-radial-gradient(circle, transparent 0 4px, rgba(255,255,255,.12) 4.5px 5px, transparent 5.5px 9px);
+      content: '';
+      pointer-events: none;
+    }
+    .vinyl-record:hover { filter: brightness(1.12); }
+    .vinyl-record:focus-visible, .player-button:focus-visible { outline: 3px solid #fff3e9; outline-offset: 4px; }
+    .record-label {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      display: grid;
+      place-items: center;
+      width: 31%;
+      aspect-ratio: 1;
+      overflow: hidden;
+      border: 4px solid #e8b6a8;
+      border-radius: 50%;
+      background: #d7a29a;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 2px 8px rgba(0,0,0,.28);
+    }
+    .record-label img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(.95); }
+    .record-hole { position: absolute; z-index: 1; top: 50%; left: 50%; width: 7px; aspect-ratio: 1; border: 1px solid rgba(255,255,255,.65); border-radius: 50%; background: #241d1c; transform: translate(-50%, -50%); }
+    .tonearm {
+      position: absolute;
+      z-index: 2;
+      top: 5%;
+      right: 0;
+      width: 24%;
+      height: 52%;
+      transform: rotate(-8deg);
+      transform-origin: 78% 12%;
+      transition: transform .45s ease;
+    }
+    .tonearm::before { position: absolute; top: 0; right: 16%; width: 19px; height: 19px; border: 3px solid #e3d3c4; border-radius: 50%; background: #8d705d; box-shadow: 0 2px 4px rgba(0,0,0,.25); content: ''; }
+    .tonearm::after { position: absolute; top: 13px; right: 24%; width: 5px; height: 82%; border-radius: 9px; background: linear-gradient(90deg, #806a5b, #efe2d4 45%, #9a806d); box-shadow: 1px 2px 4px rgba(0,0,0,.25); content: ''; transform: rotate(-15deg); transform-origin: top center; }
+    .turntable.is-playing .tonearm { transform: rotate(7deg); }
+    .turntable.is-playing .vinyl-record { animation: record-spin 3.2s linear infinite; }
+    @keyframes record-spin { to { transform: rotate(360deg); } }
+    .turntable-photos { position: relative; min-height: 230px; }
+    .tray-caption { margin: 0 0 10px; color: #785b49; font-family: var(--serif); font-size: 28px; }
+    .tray-photo {
+      position: absolute;
+      width: 112px;
+      padding: 7px 7px 21px;
+      border: 0;
+      background: #fffaf5;
+      box-shadow: 0 7px 14px rgba(74,49,38,.22);
+      filter: grayscale(1) contrast(.95);
+    }
+    .tray-photo img { display: block; width: 100%; height: 118px; object-fit: cover; }
+    .tray-photo.one { top: 55px; left: 2px; transform: rotate(-9deg); }
+    .tray-photo.two { top: 41px; left: 85px; transform: rotate(7deg); }
+    .tray-photo.three { top: 80px; left: 44px; transform: rotate(-2deg); }
+    .turntable-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 15px; padding: 0 3px; }
+    .record-hint { color: #725747; font-size: 17px; }
+    .player-button { min-width: unset; padding: 11px 20px; color: white; border: 1px solid #8a6653; border-radius: 999px; background: #8a6653; cursor: pointer; font-size: 19px; font-weight: 700; transition: transform .2s ease, background .2s ease; }
+    .player-button:hover { transform: translateY(-2px); background: #73513f; }
+    .stream-widget { grid-column: 1 / -1; overflow: hidden; border: 1px solid rgba(115,81,63,.22); border-radius: 14px; background: #fffaf7; box-shadow: 0 5px 13px rgba(74,49,38,.12); }
+    .stream-widget iframe { display: block; width: 100%; height: 166px; border: 0; background: #fffaf7; }
+    .stream-hint { margin: 0; padding: 6px 12px 10px; color: #73513f; font-size: 17px; text-align: center; }
+    .question-card { margin: 28px auto 0; padding: 27px 20px; border: 1px solid var(--line); border-radius: 22px; background: rgba(255,250,247,.82); }
+    .question-card h2 { margin-top: 0; }
+    .choices .button { min-width: 170px; }
+    .decorations { margin: 22px 0 0; color: #ce9692; font-size: 29px; letter-spacing: .2em; }
+    .final-copy { max-width: 510px; margin: 0 auto; color: #685952; font-size: 22px; line-height: 1.4; }
+    .footer-note { margin: 30px 0 0; color: #a48f87; font-size: 17px; letter-spacing: .04em; }
+    .gift-copy { margin: 24px auto 0; color: #a4474c; font-family: var(--serif); font-size: 37px; line-height: 1.1; }
+    .gift-scene { position: relative; width: min(100%, 290px); height: 245px; margin: 2px auto 0; }
+    .gift-envelope {
+      position: absolute;
+      z-index: 2;
+      right: 50%;
+      bottom: 24px;
+      width: 194px;
+      height: 128px;
+      padding: 0;
+      overflow: visible;
+      border: 0;
+      border-radius: 8px;
+      background: linear-gradient(145deg, #f3c7c0, #da9292);
+      box-shadow: 0 12px 25px rgba(131,61,62,.2);
+      cursor: pointer;
+      transform: translateX(50%);
+      transition: transform .25s ease, box-shadow .25s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .gift-envelope:hover { transform: translateX(50%) translateY(-4px); box-shadow: 0 17px 30px rgba(131,61,62,.25); }
+    .gift-envelope:focus-visible { outline: 3px solid #a4474c; outline-offset: 6px; }
+    .envelope-letter {
+      position: absolute;
+      z-index: 1;
+      top: 13px;
+      right: 17px;
+      left: 17px;
+      display: grid;
+      height: 98px;
+      place-content: center;
+      border: 1px solid #eed9c9;
+      border-radius: 4px;
+      color: #a4474c;
+      background: #fffaf0;
+      font-family: var(--serif);
+      font-size: 25px;
+      line-height: 1;
+      transition: transform .7s cubic-bezier(.2,.8,.2,1);
+    }
+    .envelope-body {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      border-radius: 8px;
+      background: #e7a9a4;
+      clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+      pointer-events: none;
+    }
+    .envelope-flap {
+      position: absolute;
+      z-index: 3;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 79px;
+      border-radius: 7px 7px 0 0;
+      background: linear-gradient(150deg, #f5cbc2, #df9998);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: 50% 0;
+      transition: transform .65s cubic-bezier(.2,.8,.2,1), opacity .4s ease;
+      pointer-events: none;
+    }
+    .envelope-seal {
+      position: absolute;
+      z-index: 4;
+      top: 48px;
+      left: 50%;
+      display: grid;
+      width: 35px;
+      height: 35px;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.72);
+      border-radius: 50%;
+      color: white;
+      background: #b94f58;
+      font-size: 21px;
+      transform: translateX(-50%);
+      transition: opacity .25s ease;
+      pointer-events: none;
+    }
+    .gift-rose {
+      position: absolute;
+      z-index: 5;
+      bottom: 111px;
+      left: 50%;
+      width: 105px;
+      opacity: 0;
+      transform: translate(-50%, 32px) scale(.48) rotate(-8deg);
+      transform-origin: 50% 100%;
+      pointer-events: none;
+    }
+    .gift-rose svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 5px 5px rgba(100,33,38,.22)); }
+    .gift-scene.revealed .gift-rose { animation: rose-emerge 1.15s cubic-bezier(.17,.8,.25,1.15) .28s forwards; }
+    .gift-scene.revealed .envelope-letter { transform: translateY(-42px); }
+    .gift-scene.revealed .envelope-flap { opacity: .8; transform: rotateX(180deg); }
+    .gift-scene.revealed .envelope-seal { opacity: 0; }
+    @keyframes rose-emerge { 0% { opacity: 0; transform: translate(-50%, 32px) scale(.48) rotate(-8deg); } 75% { opacity: 1; transform: translate(-50%, -12px) scale(1.06) rotate(3deg); } 100% { opacity: 1; transform: translate(-50%, 0) scale(1) rotate(0); } }
+    .progress { display: flex; justify-content: center; gap: 7px; margin-top: 29px; }
+    .progress span { width: 5px; height: 5px; border-radius: 50%; background: #e6d5ce; }
+    .progress span.on { width: 18px; border-radius: 8px; background: var(--rose); }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; clip-path: inset(50%); }
+
+    @media (max-width: 560px) {
+      .page-shell { padding: 12px; }
+      .invitation { min-height: calc(100vh - 24px); padding: 42px 18px 26px; }
+      .photo-strip { gap: 6px; margin-inline: -4px; }
+      .photo-strip img { height: clamp(135px, 43vw, 210px); border-width: 3px; }
+      .memory-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .memory-gallery img { height: clamp(175px, 56vw, 265px); }
+      .photo-booth { padding: 18px 10px 19px; }
+      .photo-booth .photo-strip { gap: 5px; }
+      .audio-card { gap: 9px; padding: 12px; }
+      .audio-card .button { padding-inline: 12px; }
+      .question-card { padding: 24px 12px; }
+      .turntable-deck { grid-template-columns: 1fr; gap: 9px; padding: 15px; }
+      .platter-area { width: min(100%, 225px); }
+      .turntable-photos { width: 100%; max-width: 280px; min-height: 196px; margin: 0 auto; }
+      .tray-caption { margin-bottom: 0; font-size: 17px; }
+      .tray-photo { width: 88px; padding: 6px 6px 17px; }
+      .tray-photo img { height: 91px; }
+      .tray-photo.one { top: 68px; left: 8%; }
+      .tray-photo.two { top: 58px; left: 39%; }
+      .tray-photo.three { top: 76px; left: 67%; }
+      .turntable-controls { flex-wrap: wrap; justify-content: center; }
+      .record-hint { width: 100%; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .turntable.is-playing .vinyl-record { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <article class="invitation" aria-live="polite">
+      <section class="screen active" data-step="1" id="screen-1" aria-labelledby="title">
+        <p class="eyebrow">для самой любимой</p>
+        <h1 id="title">Соскучилась,<br>злючка?</h1>
+        <p class="subtitle">У меня тут кое-что для тебя. Кики уже готов всё рассказать.</p>
+        <button class="dog-button" type="button" data-next="2" aria-label="Нажми на Кики, чтобы открыть приглашение">
+          <svg viewBox="0 0 240 240" role="img" aria-labelledby="poodle-title">
+            <title id="poodle-title">Нарисованный той-пудель Кики</title>
+            <ellipse cx="121" cy="207" rx="65" ry="10" fill="#dfc5bb" opacity=".55"/>
+            <path d="M77 107c-9-24-2-53 21-62 13-5 25 1 32 12 13-10 33-5 41 10 8 15 1 36-9 49" fill="#b47956" stroke="#87593e" stroke-width="4" stroke-linecap="round"/>
+            <path d="M76 84c-19-9-30 2-27 21 3 19 16 31 34 29M166 78c17-11 30 1 26 20-3 16-14 28-30 30" fill="#b47956" stroke="#87593e" stroke-width="4" stroke-linecap="round"/>
+            <path d="M74 113c-14-6-21 7-15 18 5 10 17 13 27 7M171 111c13-6 21 6 16 17-4 10-16 13-25 8" fill="#d5a180"/>
+            <ellipse cx="121" cy="112" rx="55" ry="57" fill="#c68c67" stroke="#87593e" stroke-width="4"/>
+            <path d="M82 84c-2-13 12-24 23-19 4-14 25-18 33-5 14-7 28 7 22 20 13 1 18 15 8 24-10 8-24 0-30-9-7 11-27 13-35 2-10 5-24-1-21-13Z" fill="#d4a17d" stroke="#a67352" stroke-width="3" stroke-linejoin="round"/>
+            <ellipse cx="103" cy="112" rx="4.5" ry="6" fill="#403632"/><ellipse cx="140" cy="112" rx="4.5" ry="6" fill="#403632"/>
+            <path d="M115 126c0-5 12-5 12 0 0 4-6 7-6 7s-6-3-6-7Z" fill="#49342e"/>
+            <path d="M121 133c-1 9-12 12-18 6M121 133c1 9 12 12 18 6" fill="none" stroke="#754b3a" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M92 164c-9 14-6 29 9 34l9-19 9 21 12-21 8 19c15-7 17-22 8-35" fill="#f3e5dc" stroke="#87593e" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M104 175c8 5 25 5 34 0" fill="none" stroke="#c9827d" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="70" cy="58" r="10" fill="#d4a17d"/><circle cx="169" cy="48" r="8" fill="#d4a17d"/><circle cx="185" cy="146" r="7" fill="#d4a17d"/>
+          </svg>
+        </button>
+        <p class="dog-caption">Нажми на Кики</p>
+        <p class="tiny-note">Он совсем не кусается. Почти.</p>
+      </section>
+
+      <section class="screen" data-step="2" id="screen-2" aria-labelledby="memory-title">
+        <h2 id="memory-title">Немного поднимем тебе настроение?</h2>
+        <div class="photo-booth" aria-label="Фотографии, как будто только что выехали из фотобудки">
+          <div class="photo-strip">
+            <img src="Фото для титульника/photo_2026-10-16 11.15.46.jpeg" alt="Мы вместе, фото 1">
+            <img src="Фото для титульника/photo_2026-10-16 11.15.51.jpeg" alt="Мы вместе, фото 2">
+            <img src="Фото для титульника/photo_2026-10-16 11.16.23.jpeg" alt="Мы вместе, фото 3">
+            <img src="Фото для титульника/photo_2026-10-16 11.16.26.jpeg" alt="Мы вместе, фото 4">
+          </div>
+        </div>
+        <p class="ornament" aria-hidden="true">♡　·　♡</p>
+        <button class="button" type="button" data-next="3">Открыть пригласительное</button>
+      </section>
+
+      <section class="screen" data-step="3" id="screen-3" aria-labelledby="angry-title">
+        <h2 id="angry-title">А теперь тебя надо немного довести…</h2>
+        <p class="subtitle">Потому что ты прикольно злишься.</p>
+        <div class="turntable" id="growl-turntable">
+          <div class="turntable-deck">
+            <div class="platter-area">
+              <button class="vinyl-record" type="button" data-toggle-audio="growl" aria-label="Включить запись, как Аля рычит">
+                <span class="record-label"><img src="Аля злится/photo_2026-10-16 11.16.24.jpeg" alt=""><span class="record-hole"></span></span>
+              </button>
+              <span class="tonearm" aria-hidden="true"></span>
+            </div>
+            <div class="turntable-photos" aria-label="Фотографии Али лежат рядом с пластинкой">
+              <p class="tray-caption">Запись: Аля рычит</p>
+              <div class="tray-photo one"><img src="Аля злится/photo_2026-10-16 11.16.04.jpeg" alt="Аля сердится, фото 1"></div>
+              <div class="tray-photo two"><img src="Аля злится/photo_2026-10-16 11.16.24.jpeg" alt="Аля сердится, фото 2"></div>
+              <div class="tray-photo three"><img src="Аля злится/photo_2026-12-24 01.39.42.jpeg" alt="Аля сердится, фото 3"></div>
+            </div>
+          </div>
+          <div class="turntable-controls">
+            <span class="record-hint">Нажми на пластинку, чтобы послушать, как ты рычишь</span>
+            <button class="player-button" type="button" data-toggle-audio="growl">Слушать запись</button>
+          </div>
+        </div>
+        <p class="audio-status" id="growl-status" aria-live="polite"></p>
+        <div class="button-row"><button class="button" type="button" data-next="4">Ладно, что дальше?</button></div>
+      </section>
+
+      <section class="screen" data-step="4" id="screen-4" aria-labelledby="question-title">
+        <p class="eyebrow">самый важный вопрос</p>
+        <div class="question-card">
+          <p class="ornament" aria-hidden="true">♡　🐰　♡</p>
+          <h2 id="question-title">Я тебя выбесил<br>или рассмешил?</h2>
+          <p class="subtitle">Признавайся, злючка.</p>
+          <div class="button-row choices">
+            <button class="button" type="button" data-answer="angry">Выбесил</button>
+            <button class="button secondary" type="button" data-answer="laugh">Рассмешил</button>
+          </div>
+          <p class="decorations" aria-hidden="true">♡　୨୧　♡　୨୧　♡</p>
+        </div>
+      </section>
+
+      <section class="screen" data-step="5" id="screen-5" aria-labelledby="song-title">
+        <p class="eyebrow">а теперь — наша песня</p>
+        <h2 id="song-title">Лови любимую песню</h2>
+        <p class="subtitle" id="song-message"></p>
+        <div class="turntable" id="turntable">
+          <div class="turntable-deck">
+            <div class="platter-area">
+              <div class="vinyl-record" aria-hidden="true">
+                <span class="record-label"><img src="Фото для титульника/photo_2026-10-16 11.16.23.jpeg" alt=""><span class="record-hole"></span></span>
+              </div>
+              <span class="tonearm" aria-hidden="true"></span>
+            </div>
+            <div class="turntable-photos" aria-label="Снимки лежат рядом с пластинкой">
+              <p class="tray-caption">Эта песня — наша</p>
+              <div class="tray-photo one"><img src="Фото для титульника/photo_2026-10-16 11.15.46.jpeg" alt="Наше фото на проигрывателе"></div>
+              <div class="tray-photo two"><img src="Фото для титульника/photo_2026-10-16 11.15.51.jpeg" alt="Наше фото на проигрывателе"></div>
+              <div class="tray-photo three"><img src="Фото для титульника/photo_2026-10-16 11.16.26.jpeg" alt="Наше фото на проигрывателе"></div>
+            </div>
+          </div>
+          <div class="stream-widget">
+            <iframe
+              id="song-embed"
+              title="Официальный плеер Яндекс Музыки — Каспийский Груз, Любовь HD1080"
+              data-src="https://music.yandex.ru/iframe/album/45185886/track/46965245?autoplay=1"
+              allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+              loading="lazy"></iframe>
+            <p class="stream-hint">Пробуем включить песню автоматически. Если браузер остановит автозапуск, нажми ▶ прямо здесь.</p>
+          </div>
+        </div>
+        <div class="question-card">
+          <p class="ornament" aria-hidden="true">❄　♡　❄</p>
+          <h2>Пойдёшь со мной<br>на каток в пятницу?</h2>
+          <p class="subtitle">Обещаю держать за руку. И не только чтобы не упасть.</p>
+          <div class="button-row choices">
+            <button class="button" type="button" data-rink="yes">Да!</button>
+            <button class="button secondary" type="button" data-rink="sure">Да щас</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-step="6" id="screen-6" aria-labelledby="final-title">
+        <p class="eyebrow">договорились</p>
+        <p class="ornament" aria-hidden="true">♡　❄　♡</p>
+        <h2 id="final-title">В пятницу — на каток!</h2>
+        <p class="final-copy" id="final-message"></p>
+        <p class="ornament" aria-hidden="true">♡　·　♡</p>
+        <p class="final-copy">Напиши мне в личку, как тебе это представление и что ты выбрала 💌</p>
+        <p class="gift-copy">За правильно сделанный выбор — подарок</p>
+        <div class="gift-scene" id="gift-scene">
+          <div class="gift-rose" id="gift-rose" aria-hidden="true">
+            <svg viewBox="0 0 130 200" xmlns="http://www.w3.org/2000/svg">
+              <path d="M65 103c-1 35-2 59 3 84" fill="none" stroke="#42794b" stroke-width="6" stroke-linecap="round"/>
+              <path d="M66 150c-22-21-38-11-34 2 7 15 26 15 36 10M67 169c22-21 38-10 33 3-7 14-26 14-35 8" fill="#518953" stroke="#356d42" stroke-width="2"/>
+              <path d="M66 103c-17-7-25 4-19 13 5 7 13 5 18-1-2 12 12 15 19 8 7-7 2-17-7-19 4-9-5-17-14-13-7-9-21-4-20 6-10 5-7 18 2 21 5 2 11-2 14-7-1 10 11 14 17 7 5-7 1-15-7-16 5-8-4-16-12-11 0-5-2-9-6-12-3 6-2 13 2 18Z" fill="#c51f3a" stroke="#8d142c" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M62 91c3-10 13-15 22-10 7 5 7 15 0 21-4-7-11-10-18-8" fill="#e43a4b"/>
+              <path d="M65 89c-5-9-1-19 8-21 10-3 17 6 13 15-6-2-13 0-17 6" fill="#ee5360"/>
+              <path d="M59 96c-11-3-15-13-8-21 7-7 18-4 20 5-7 3-10 9-12 16" fill="#b71632"/>
+              <path d="M70 101c7 4 16 1 17-7 2-8-5-14-12-13 0 7-2 13-8 17" fill="#d92b43"/>
+              <path d="M64 87c-1-10 7-16 15-13 7 3 9 10 4 16-6-4-12-4-19-3" fill="#f06469"/>
+            </svg>
+          </div>
+          <button class="gift-envelope" type="button" aria-label="Открыть конверт с подарком" aria-expanded="false" aria-controls="gift-rose">
+            <span class="envelope-letter" aria-hidden="true"></span>
+            <span class="envelope-body" aria-hidden="true"></span>
+            <span class="envelope-flap" aria-hidden="true"></span>
+            <span class="envelope-seal" aria-hidden="true">♡</span>
+          </button>
+          <span class="sr-only" id="gift-rose-status" aria-live="polite"></span>
+        </div>
+        <div class="button-row"><button class="button secondary small" type="button" data-restart>Посмотреть ещё раз</button></div>
+        <p class="footer-note">с любовью и лёгкой виной · от меня и Кики</p>
+      </section>
+
+      <div class="progress" aria-hidden="true">
+        <span class="dot-1 on"></span><span class="dot-2"></span><span class="dot-3"></span><span class="dot-4"></span><span class="dot-5"></span><span class="dot-6"></span>
+      </div>
+      <audio id="growl-audio" preload="auto">
+        <source src="Аля рычит.m4a" type="audio/mp4">
+        <source src="Аля рычит.ogg" type="audio/ogg; codecs=opus">
+      </audio>
+    </article>
+  </main>
+  <script>
+    const screens = [...document.querySelectorAll('.screen')];
+    const growl = document.querySelector('#growl-audio');
+    const dots = [...document.querySelectorAll('.progress span')];
+    const songEmbed = document.querySelector('#song-embed');
+    const audioPlayers = {
+      growl: { audio: growl, turntable: document.querySelector('#growl-turntable'), status: document.querySelector('#growl-status') },
+    };
+
+    function syncTurntable(player) {
+      const playing = !player.audio.paused && !player.audio.ended;
+      player.turntable.classList.toggle('is-playing', playing);
+      player.turntable.querySelectorAll('[data-toggle-audio]').forEach((button) => {
+        const label = 'запись';
+        button.setAttribute('aria-label', playing ? `Поставить ${label} на паузу` : `Включить ${label}`);
+        if (button.classList.contains('player-button')) button.textContent = playing ? 'Пауза' : 'Слушать запись';
+      });
+    }
+
+    Object.values(audioPlayers).forEach((player) => {
+      ['play', 'pause', 'ended'].forEach((eventName) => player.audio.addEventListener(eventName, () => syncTurntable(player)));
+    });
+
+    document.querySelectorAll('[data-toggle-audio]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const player = audioPlayers[button.dataset.toggleAudio];
+        if (!player.audio.paused && !player.audio.ended) {
+          player.audio.pause();
+          player.status.textContent = 'Запись на паузе.';
+          return;
+        }
+        if (player.audio.ended) player.audio.currentTime = 0;
+        player.audio.play().then(() => syncTurntable(player)).catch(() => {
+          player.status.textContent = 'Звук не запустился. Попробуй нажать ещё раз.';
+        });
+      });
+    });
+
+    function showScreen(step) {
+      growl.pause();
+      if (step === 5 && songEmbed.dataset.loaded !== 'true') {
+        songEmbed.src = songEmbed.dataset.src;
+        songEmbed.dataset.loaded = 'true';
+      } else if (step !== 5 && songEmbed.dataset.loaded === 'true') {
+        songEmbed.src = 'about:blank';
+        songEmbed.dataset.loaded = 'false';
+      }
+      screens.forEach((screen) => {
+        const active = Number(screen.dataset.step) === step;
+        screen.classList.toggle('active', active);
+        screen.setAttribute('aria-hidden', String(!active));
+      });
+      dots.forEach((dot, index) => dot.classList.toggle('on', index + 1 === step));
+      if (step === 3) playAudio(growl, 'growl-status');
+      document.querySelector('.invitation').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function playAudio(audio, statusId) {
+      const status = document.getElementById(statusId);
+      audio.currentTime = 0;
+      audio.play().then(() => {
+        if (status) status.textContent = 'Аудио воспроизводится.';
+        const player = Object.values(audioPlayers).find((item) => item.audio === audio);
+        if (player) syncTurntable(player);
+      }).catch(() => {
+        if (status) status.textContent = 'Звук не включился сам? Нажми на пластинку или кнопку «Слушать запись». ';
+      });
+    }
+
+    document.querySelectorAll('[data-next]').forEach((button) => {
+      button.addEventListener('click', () => showScreen(Number(button.dataset.next)));
+    });
+
+    document.querySelectorAll('[data-answer]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const message = button.dataset.answer === 'angry'
+          ? 'Я выбесил тебя? Тогда лови нашу любимую песню. Что скажешь теперь? 😈'
+          : 'Тогда тебя надо немного побесить и включить нашу любимую песню 😈';
+        document.querySelector('#song-message').textContent = message;
+        showScreen(5);
+      });
+    });
+
+    document.querySelectorAll('[data-rink]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const message = button.dataset.rink === 'sure'
+          ? '«Да щас» засчитано как «да» 😈 У тебя нет вариантов — в пятницу идём на каток в очень прикольное место!'
+          : 'Ура! В пятницу идём на каток в очень прикольное место. Уже предвкушаю наш первый круг 💗';
+        document.querySelector('#final-message').textContent = message;
+        showScreen(6);
+      });
+    });
+
+    document.querySelector('.gift-envelope').addEventListener('click', (event) => {
+      const envelope = event.currentTarget;
+      const gift = document.querySelector('#gift-scene');
+      if (gift.classList.contains('revealed')) return;
+      gift.classList.add('revealed');
+      envelope.setAttribute('aria-expanded', 'true');
+      document.querySelector('#gift-rose-status').textContent = 'Конверт открыт — внутри красная роза.';
+    });
+
+    document.querySelector('[data-restart]').addEventListener('click', () => {
+      const gift = document.querySelector('#gift-scene');
+      gift.classList.remove('revealed');
+      document.querySelector('.gift-envelope').setAttribute('aria-expanded', 'false');
+      document.querySelector('#gift-rose-status').textContent = '';
+      showScreen(1);
+    });
+  </script>
+</body>
+</html>

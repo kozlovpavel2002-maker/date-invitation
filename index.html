@@ -556,8 +556,9 @@
 
     function showScreen(step, { immediate = false } = {}) {
       if (step < 1 || step > screens.length) return;
+      if (step === 3) playGrowl();
+      else growl.pause();
       const render = () => {
-        growl.pause();
         screens.forEach((screen) => {
           const active = Number(screen.dataset.step) === step;
           screen.classList.toggle('active', active);
@@ -566,7 +567,6 @@
         progressBars.forEach((bar, index) => bar.classList.toggle('on', index < step));
         document.querySelector('#screen-count').textContent = `${String(step).padStart(2, '0')} / 08`;
         activeStep = step;
-        if (step === 3) playGrowl();
         if (step === 5 && songEmbed.dataset.loaded !== 'true') {
           songEmbed.src = songEmbed.dataset.src;
           songEmbed.dataset.loaded = 'true';
